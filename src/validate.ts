@@ -77,7 +77,7 @@ export function validateReadOnly(query: string): void {
   }
 }
 
-export function enforceRowLimit(query: string): string {
+export function enforceRowLimit(query: string, maxRows: number = MAX_ROWS): string {
   const stripped = stripComments(query);
   const normalized = stripped.replace(/\s+/g, " ").trim();
 
@@ -86,14 +86,14 @@ export function enforceRowLimit(query: string): string {
     const match = normalized.match(/\bLIMIT\s+(\d+)/i);
     if (match) {
       const limit = parseInt(match[1], 10);
-      if (limit > MAX_ROWS) {
+      if (limit > maxRows) {
         throw new QueryValidationError(
-          `Row limit exceeds maximum of ${MAX_ROWS}. Reduce your LIMIT clause.`
+          `Row limit exceeds maximum of ${maxRows}. Reduce your LIMIT clause.`
         );
       }
     }
     return query;
   }
 
-  return `${query.trimEnd()} LIMIT ${MAX_ROWS}`;
+  return `${query.trimEnd()} LIMIT ${maxRows}`;
 }
