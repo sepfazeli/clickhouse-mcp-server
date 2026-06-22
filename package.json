@@ -1,0 +1,28 @@
+{
+  "name": "clickhouse-mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "clickhouse-mcp-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "keywords": ["mcp", "clickhouse", "model-context-protocol"],
+  "author": "Sepehr Fazely",
+  "license": "MIT",
+  "description": "An MCP server that lets AI agents safely query a ClickHouse database with read-only access controls.",
+  "dependencies": {
+    "@clickhouse/client": "^1.21.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
